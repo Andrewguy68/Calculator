@@ -57,6 +57,25 @@ class _CalculatorAppState extends State<CalculatorApp> {
     });
   }
 
+<<<<<<< HEAD
+=======
+  void _handleDeleteItem(Item item) {
+    setState(() {
+      print("Deleting item");
+      items.remove(item);
+    });
+  }
+
+  void _handleNewItem(String itemText, TextEditingController textController) {
+    setState(() {
+      print("Adding new item");
+      Item item = Item(name: itemText);
+      items.insert(0, item);
+      textController.clear();
+    });
+  }
+
+>>>>>>> origin/main
   @override
   Widget build(BuildContext context) {
         return Scaffold(
