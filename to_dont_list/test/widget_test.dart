@@ -133,4 +133,43 @@ void main() {
     expect(operation.operations.isEmpty, true);
   });
   // One to test the tap and press actions on the items?
+
+  //Modulo: 7 % 3 leaves a remainder of 1
+  test('modulo returns the remainder', (){
+    final operation = Operation();
+    operation.addNumber(7);
+    operation.addOperation('%');
+    operation.addNumber(3);
+    operation.addOperation('=');
+
+    expect(operation.calculate(), 1);
+
+  });
+
+  // Modulo by zero wouldn't crash so it should be skipped safely
+  test('modulo by zero leaves the result unchanged', () {
+    final operation = Operation();
+    operation.addNumber(7);
+    operation.addOperation('%');
+    operation.addNumber(0);
+    operation.addOperation('=');
+
+    expect(operation.calculate(), 7);
+
+  });
+
+  testWidgets('Modulo Works', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CalculatorApp()));
+
+    await tester.tap(find.text('7'));
+    await tester.pump();
+    await tester.tap(find.text('%'));
+    await tester.pump();
+    await tester.tap(find.text('3'));
+    await tester.pump();
+    await tester.tap(find.text('='));
+    await tester.pump();
+
+    expect(find.text('7 % 3 = 1'), findsOneWidget);
+  });
 }
