@@ -42,6 +42,7 @@ class CalculatorButtons extends StatelessWidget {
                 buildButton(context, '0'),
                 buildButton(context, '+'),
                 buildButton(context, '-'),
+                buildButton(context, '%'),
                 buildButton(context, '='),
                 buildButton(context, 'C'),
             ],
