@@ -30,6 +30,10 @@ class Operation {
         result += nextNumber;
       } else if (operation == '-') {
         result -= nextNumber;
+      } else if (operation == '%') {
+        if (nextNumber != 0) {
+          result %= nextNumber;
+        }
       }
     }
 

@@ -24,7 +24,7 @@ class _CalculatorAppState extends State<CalculatorApp> {
         currentText = "";
         operation.clear();
 
-      } else if (value == '+' || value == '-') {
+      } else if (value == '+' || value == '-' || value == '%') {
         if (currentText.isNotEmpty) {
           operation.addNumber(int.tryParse(currentText) ?? 0);
           operation.addOperation(value);
